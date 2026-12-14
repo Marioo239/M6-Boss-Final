@@ -1,0 +1,86 @@
+:root {
+  --noche: #0a1220;
+  --mar: #10213a;
+  --roca: #1b2f4d;
+  --espuma: #e9f2f1;
+  --sal: #9fb3c4;
+  --haz: #ffc857;
+  --alerta: #ff8a7a;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--noche); color: var(--espuma);
+  font: 1rem/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { flex: 1; width: 100%; max-width: 68rem; margin-inline: auto; padding: 1.25rem; }
+a { color: var(--haz); }
+h1, h2, h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; }
+:focus-visible { outline: 3px solid var(--haz); outline-offset: 3px; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--roca); }
+.cabecera nav { display: flex; gap: 1.25rem; }
+.cabecera nav a { color: var(--sal); text-decoration: none; }
+.cabecera nav a:hover { color: var(--haz); }
+.marca { font: 800 1.25rem ui-serif, Georgia, serif; color: var(--espuma); text-decoration: none; }
+.pie { padding: 1.5rem 1.25rem; text-align: center; color: var(--sal); font-size: .875rem; border-top: 1px solid var(--roca); }
+
+.hero { display: grid; gap: 2rem; align-items: center; padding-block: 2rem 3rem; }
+.hero p { max-width: 36rem; color: var(--sal); font-size: 1.125rem; }
+.boton, button { display: inline-block; background: var(--haz); color: var(--noche); font-weight: 700; border: 0; border-radius: .5rem; padding: .75rem 1.25rem; text-decoration: none; cursor: pointer; font-size: 1rem; }
+button:disabled { opacity: .6; cursor: wait; }
+
+.torre { display: grid; place-items: center; max-width: 18rem; justify-self: center; width: 100%; }
+.torre > * { grid-area: 1 / 1; }
+.torre-svg { width: 45%; height: auto; z-index: 1; }
+.haz { width: 100%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 78%, rgb(255 200 87 / .4) 88%, transparent 98%);
+  animation: giro 7s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .haz { animation: none; } }
+
+.bloque { padding-block: 2rem; }
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; background: var(--mar); border: 1px solid var(--roca); border-radius: 1rem; color: var(--espuma); text-decoration: none; }
+.card:hover { border-color: var(--haz); }
+.card h3 { margin: 0; font-size: 1.35rem; }
+.card p { margin: 0; color: var(--sal); }
+.card small { margin-top: auto; color: var(--sal); }
+.chip { align-self: flex-start; font-size: .8rem; padding: .15rem .6rem; border-radius: 99rem; background: var(--roca); color: var(--haz); }
+
+.shell { display: grid; gap: 2rem; }
+.lateral { background: var(--mar); border-radius: 1rem; padding: 1rem 1.25rem; color: var(--sal); }
+.lateral h2 { font-size: 1.1rem; margin-top: 0; color: var(--espuma); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.chips a { padding: .35rem .9rem; border: 1px solid var(--roca); border-radius: 99rem; text-decoration: none; color: var(--espuma); }
+.chips a[aria-current="page"] { background: var(--haz); color: var(--noche); border-color: var(--haz); font-weight: 700; }
+
+.buscador, .form { display: grid; gap: .5rem; max-width: 32rem; }
+input, textarea { width: 100%; padding: .7rem .9rem; border-radius: .5rem; border: 1px solid var(--roca); background: var(--mar); color: var(--espuma); font: inherit; }
+.resultados ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.resultados li { padding: .4rem 0; border-bottom: 1px solid var(--roca); }
+.resultados li span { color: var(--sal); margin-left: .5rem; }
+
+.aviso { color: var(--sal); }
+.aviso.error { color: var(--alerta); }
+.migas, .meta { color: var(--sal); }
+.lead { font-size: 1.25rem; }
+.curiosidad { border-left: 4px solid var(--haz); padding-left: 1rem; }
+.bloque-int { margin-top: 2.5rem; }
+.visitas { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 1rem; }
+.visitas li { background: var(--mar); padding: 1rem 1.25rem; border-radius: .75rem; }
+.visitas p { margin: .25rem 0 0; }
+.visitas time { color: var(--sal); }
+.centro { text-align: center; }
+
+@media (min-width: 48rem) {
+  main { padding: 2rem; }
+  .hero { grid-template-columns: 1.3fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .shell { grid-template-columns: 16rem 1fr; }
+  .lateral { align-self: start; position: sticky; top: 1rem; }
+}
