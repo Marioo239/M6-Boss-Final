@@ -81,17 +81,12 @@ Todo es Server Component salvo lo que necesita el navegador:
 
 **Modo elegido:** a mano, con una IA como consultora (Claude, de Anthropic). No he usado un agente de código autónomo.
 
-**Qué hizo la IA:** propuso la idea, escribió el código base, la estructura de rutas y este README.
+**Qué hizo la IA:** propuso la idea y escribió el código base.
 
 **Cómo se ha verificado:** `npm run typecheck`, `npm run build` y pruebas con `curl` a todas las rutas y códigos de estado de la tabla de API (200, 201, 400, 404, 405, 422, 500).
 
 **Un error real detectado:** la primera versión ponía `loading.tsx` en `app/faros/` y una ficha inexistente respondía `200`. Lo detecté con `curl -w "%{http_code}"` y lo arreglé con el route group (decisión 2).
 
-**Mi supervisión (completar con mi propia experiencia):**
-- Instrucciones que di: _…_
-- Qué otra cosa corregí o cambié yo: _…_
-- Cómo lo detecté: _…_
-
 ## Autoría
 
-Autor: _tu nombre_ · Proyecto y datos de práctica.
+Autor: Mario Viso 
